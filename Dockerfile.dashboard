@@ -1,0 +1,5 @@
+﻿FROM python:3.11-slim
+WORKDIR /app
+RUN pip install --no-cache-dir streamlit==1.68.0 pandas==3.1.2 pyarrow==26.0.1
+EXPOSE 8501
+CMD ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
