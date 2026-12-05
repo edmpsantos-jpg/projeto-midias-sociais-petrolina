@@ -1,0 +1,30 @@
+campo,tipo_hive,descricao,origem,regra
+id_publicacao,STRING,Identificador original,ambas,Obrigatório e único
+fonte,STRING,Canal de publicação,ambas,portal ou instagram
+data_publicacao,DATE,Data observada na fonte,ambas,Instagram: dia/mês exibidos com ano inferido; nulo se relativa
+data_publicacao_estimada,DATE,Data aproximada pela indicação relativa,Instagram,Não substituir data observada
+precisao_data,STRING,Qualidade da data,ambas,Portal: data exibida; Instagram: estimativa ou ano inferido
+hora_publicacao,STRING,Hora exibida,portal,HH:MM; nulo no Instagram
+data_coleta,DATE,Data de coleta,ambas,ISO 8601
+titulo,STRING,Título editorial,portal,Nulo no Instagram
+resumo,STRING,Síntese analítica,ambas,Portal: título; Instagram: resumo previamente elaborado
+url,STRING,URL da publicação no próprio canal,ambas,Nulo se não observada
+url_noticia,STRING,Link ao portal informado na publicação,Instagram,Não preencher com correspondência inferida
+categoria_original,STRING,Categoria editorial,portal,Preservada
+tema,STRING,Área temática padronizada,ambas,Classificação preliminar
+tema_secundario,STRING,Detalhe temático,ambas,Classificação preliminar
+instrumento,STRING,Instrumento ou modalidade de atuação,ambas,Padronização de famílias
+instrumento_original,STRING,Descrição original do instrumento,ambas,Preservada
+municipio,STRING,Município principal (primeiro indicado no Instagram),ambas,Não é inventário exaustivo
+municipios_mencionados,STRING,Municípios registrados na origem,ambas,Separados por ponto e vírgula; portal apenas principal
+referencia_local,BOOLEAN,Menção explícita a Petrolina de Goiás no material coletado,ambas,Busca sem acentos no texto de origem
+formato,STRING,Formato da publicação,ambas,Notícia textual no portal; formato aparente no Instagram
+curtidas,BIGINT,Curtidas observadas,Instagram,Nulo se desconhecido ou não aplicável
+comentarios,BIGINT,Total de comentários,Instagram,Nulo se desconhecido
+comentarios_minimo,BIGINT,Limite inferior de comentários visíveis,Instagram,Não equivale ao total
+republicacoes,BIGINT,Republicações observadas,Instagram,Nulo se desconhecido
+total_interacoes,BIGINT,Curtidas mais comentários,Instagram,Somente se ambas métricas conhecidas
+aplicabilidade_local,STRING,Avaliação preliminar de aplicação local,Instagram,Não comprova necessidade local
+metodo_coleta,STRING,Método de obtenção,ambas,Manual
+evidencia,STRING,Nome da captura original,Instagram,Não inclui imagem
+status_recorte,STRING,Compatibilidade com recorte proposto,ambas,Observada ou estimada; não equivale a confirmação

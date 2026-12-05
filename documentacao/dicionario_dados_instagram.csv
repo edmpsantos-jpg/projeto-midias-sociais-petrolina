@@ -1,0 +1,30 @@
+campo,tipo,descricao
+id_publicacao,STRING,Identificador interno
+fonte,STRING,Canal de origem
+perfil,STRING,Perfil institucional
+data_publicacao,DATE,Data absoluta (ano inferido quando não exibido)
+data_coleta,DATE,Data de coleta
+url,STRING,URL direta do post
+legenda,STRING,Legenda institucional extraída
+resumo,STRING,Síntese analítica
+formato,STRING,Formato aparente
+curtidas,INT,Curtidas observadas
+comentarios,INT,Total de comentários se conhecido
+republicacoes,INT,Republicações se conhecidas
+total_interacoes,INT,Curtidas + comentários se ambos conhecidos
+hashtags,STRING,Hashtags
+tema_principal,STRING,Categoria temática principal
+tema_secundario,STRING,Categoria temática secundária
+instrumento_atuacao,STRING,Instrumento identificado
+municipios_mencionados,STRING,Municípios mencionados
+referencia_local,BOOLEAN,Menção explícita a Petrolina de Goiás
+aplicabilidade_local,STRING,"Potencial de aplicação local, preliminar"
+url_noticia,STRING,URL da notícia correspondente
+tempo_relativo,STRING,Tempo relativo exibido
+inclusao_amostra,STRING,Status de inclusão
+observacoes,STRING,Limitações do registro
+comentarios_minimo,INT,Limite inferior de comentários visíveis
+evidencia,STRING,Nome da captura original
+data_publicacao_estimada,DATE,Data aproximada calculada a partir da indicação relativa
+precisao_data,STRING,Grau de precisão temporal
+status_recorte_revisado,STRING,Compatibilidade com recorte proposto

@@ -1,0 +1,19 @@
+campo,tipo_hive,descricao,nulos,regra
+id_noticia,STRING,Identificador único da notícia,0,Preservar ausência; não inventar valores
+fonte,STRING,Canal de origem,0,Preservar ausência; não inventar valores
+data_publicacao,DATE,Data exibida,0,Preservar ausência; não inventar valores
+hora_publicacao,STRING,Hora exibida HH:MM,0,Preservar ausência; não inventar valores
+titulo,STRING,Título original,0,Preservar ausência; não inventar valores
+resumo,STRING,Resumo preliminar,0,Preservar ausência; não inventar valores
+texto,STRING,Texto copiado; restrito à camada bruta,0,Preservar ausência; não inventar valores
+url,STRING,URL individual,0,Preservar ausência; não inventar valores
+tags,STRING,Tags quando disponíveis,60,Preservar ausência; não inventar valores
+categoria_original,STRING,Categoria editorial MPGO,0,Preservar ausência; não inventar valores
+tema_principal,STRING,Classificação analítica preliminar,0,Preservar ausência; não inventar valores
+tema_secundario,STRING,Subtema preliminar,0,Preservar ausência; não inventar valores
+instrumento_atuacao,STRING,Modalidade de atuação identificada,0,Preservar ausência; não inventar valores
+municipio_principal,STRING,Município principal não exaustivo,12,Preservar ausência; não inventar valores
+referencia_local,BOOLEAN,Menção explícita a Petrolina de Goiás,0,Preservar ausência; não inventar valores
+data_coleta,DATE,Data de coleta,0,Preservar ausência; não inventar valores
+metodo_coleta,STRING,Método de obtenção,0,Preservar ausência; não inventar valores
+observacoes,STRING,Limitações registradas,0,Preservar ausência; não inventar valores
