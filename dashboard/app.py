@@ -95,7 +95,7 @@ if pagina == "1. Panorama Institucional":
     c1.metric("Total de Registros (Hive)", f"{total_reg}", "112,5% da meta revisada (80)")
     c2.metric("Portal Institucional", f"{total_portal}", "26/11 a 04/12/2026 (100% exatas)")
     c3.metric("Instagram (@mpgo_oficial)", f"{total_ig}", "3 datas exibidas + 27 estimadas")
-    c4.metric("Datas Exibidas Confirmadas", f"{datas_confirmadas}", "63 exatas / 27 estimadas")
+    c4.metric("Datas Exibidas", f"{datas_confirmadas}", "60 exatas + 3 com ano inferido")
 
     st.divider()
 
@@ -172,7 +172,7 @@ elif pagina == "2. Atuação Ministerial e Mídias Sociais":
             if not df_q08.empty:
                 top_n = st.slider("Exibir Top N municípios:", 5, len(df_q08), 10)
                 st.bar_chart(df_q08.head(top_n).set_index("municipio")["n"], horizontal=True)
-                st.caption("Base: 45 notícias do portal com município principal identificado (15 comunicados estaduais sem município único).")
+                st.caption(f"Base: {int(df_q08['n'].sum())} notícias com município principal identificado. As demais não possuem município principal preenchido.")
 
     with tab_ig:
         st.subheader("Cobertura de Métricas e Desempenho por Tema e Formato (Q03, Q04, Q06)")
@@ -181,21 +181,21 @@ elif pagina == "2. Atuação Ministerial e Mídias Sociais":
             k1, k2, k3, k4 = st.columns(4)
             k1.metric("Posts Analisados", int(row_m["total_posts"]), "100% com curtidas")
             k2.metric("Total de Curtidas", f"{int(row_m['total_curtidas']):,}".replace(",", "."), f"Média: {row_m['media_geral']}")
-            k3.metric("Mediana de Curtidas", f"{row_m['mediana_geral']}", "Forte assimetria positiva")
-            k4.metric("Total Oficial Comentários", int(row_m["com_total_comentarios"]), f"{int(row_m['com_comentarios_visiveis'])} com mínimo visível")
+            k3.metric("Mediana Aproximada de Curtidas", f"{row_m['mediana_geral']}", "Forte assimetria positiva")
+            k4.metric("Posts com Total de Comentários Conhecido", int(row_m["com_total_comentarios"]), f"{int(row_m['com_comentarios_visiveis'])} com mínimo visível")
 
         st.divider()
         col_i1, col_i2 = st.columns(2)
         with col_i1:
-            st.markdown("**Curtidas Médias e Medianas por Tema (Q03)**")
+            st.markdown("**Curtidas Médias e Medianas Aproximadas por Tema (Q03)**")
             if not df_q03.empty:
-                st.bar_chart(df_q03.set_index("tema")[["media_curtidas", "mediana_curtidas"]], horizontal=True)
+                st.bar_chart(df_q03.set_index("tema")[["media_curtidas", "mediana_curtidas"]], horizontal=True, stack=False)
                 st.dataframe(df_q03, width='stretch', hide_index=True)
 
         with col_i2:
-            st.markdown("**Curtidas Médias e Medianas por Formato (Q04)**")
+            st.markdown("**Curtidas Médias e Medianas Aproximadas por Formato (Q04)**")
             if not df_q04.empty:
-                st.bar_chart(df_q04.set_index("formato")[["media_curtidas", "mediana_curtidas"]])
+                st.bar_chart(df_q04.set_index("formato")[["media_curtidas", "mediana_curtidas"]], stack=False)
                 st.dataframe(df_q04, width='stretch', hide_index=True)
 
         st.warning(
@@ -234,10 +234,10 @@ elif pagina == "3. Inteligência Aplicada à Promotoria":
         if busca.strip():
             termo = busca.strip().lower()
             mask = (
-                df_filtrado["titulo"].fillna("").str.lower().str.contains(termo)
-                | df_filtrado["resumo"].fillna("").str.lower().str.contains(termo)
-                | df_filtrado["municipio"].fillna("").str.lower().str.contains(termo)
-                | df_filtrado["instrumento"].fillna("").str.lower().str.contains(termo)
+                df_filtrado["titulo"].fillna("").str.lower().str.contains(termo, regex=False)
+                | df_filtrado["resumo"].fillna("").str.lower().str.contains(termo, regex=False)
+                | df_filtrado["municipio"].fillna("").str.lower().str.contains(termo, regex=False)
+                | df_filtrado["instrumento"].fillna("").str.lower().str.contains(termo, regex=False)
             )
             df_filtrado = df_filtrado[mask]
 
@@ -248,7 +248,7 @@ elif pagina == "3. Inteligência Aplicada à Promotoria":
             "municipio", "titulo", "resumo", "url"
         ]
         st.dataframe(
-            df_filtrado[cols_exibir],
+            df_filtrado[cols_exibir].astype(object).fillna("Não disponível"),
             width='stretch',
             hide_index=True,
             column_config={
